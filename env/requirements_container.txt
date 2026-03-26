@@ -1,0 +1,12 @@
+hydra-core
+omegaconf
+tqdm
+numpy
+scipy
+pandas
+pyyaml
+matplotlib
+wandb
+pytorch-lightning
+torchmetrics
+einops
