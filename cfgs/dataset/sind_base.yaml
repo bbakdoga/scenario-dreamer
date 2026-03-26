@@ -1,0 +1,34 @@
+# SiND base dataset config.
+# Mirrors Waymo geometry/state layout but enables lane types (traffic lights).
+
+dataset_path: null
+max_num_agents: 30
+max_num_lanes: 256
+upsample_lane_num_points: 1000
+remove_offroad_agents: False
+offroad_threshold: 1.5
+fov: 64
+num_points_per_lane: 20
+num_agent_types: 3
+num_lane_types: 4 # lane / green light / red light / yellow light
+num_lane_connection_types: 6
+num_map_ids: 2 # Waymo-style schema uses `nocturne_compatible` (0/1) as map_id
+
+# Traffic light handling
+# If true, traffic lights are split out of `lane` polylines and stored as their own
+# node type `tl` with a separate type head.
+separate_traffic_lights_as_objects: False
+# For SiND we model TL state on lanes as {green, red, yellow}.
+num_tl_types: 3
+
+# Conservative stats; update once you compute dataset stats.
+min_speed: 0
+max_speed: 114.088
+min_length: 0.09
+max_length: 22.929
+min_width: 0.09
+max_width: 12.527
+min_lane_x: -32
+max_lane_x: 32
+min_lane_y: -32
+max_lane_y: 32

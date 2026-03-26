@@ -1,0 +1,19 @@
+defaults:
+- autoencoder
+
+module_variant: experimental
+lane_only_mode: false
+deterministic_latent: false
+lane_control_point_decoder: false
+num_lane_control_points: 5
+lane_delta_decoder: false
+lane_delta_max: 0.25
+lane_set_matching: false
+lane_matching_anchor_cost_weight: 1.0
+lane_matching_endpoint_cost_weight: 0.5
+lane_matching_type_cost_weight: 0.25
+lane_delta_weight: 0.0
+lane_smoothness_weight: 0.0
+lane_length_weight: 0.0
+lane_anchor_weight: 0.0
+lane_endpoint_weight: 0.0

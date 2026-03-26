@@ -1,0 +1,30 @@
+o#!/bin/bash
+set -e
+
+# --- User & paths ---
+export SCRATCH_ROOT=/netscratch/$USER/scenario_dreamer_scratch
+PROJECT_ROOT=/netscratch/$USER/projects/scenario-dreamer
+
+cd "$PROJECT_ROOT"
+
+# Set project-specific environment variables (paths, etc.)
+source scripts/define_env_variables.sh
+
+# --- Run Scenario Dreamer eval on a GPU via Slurm + container ---
+srun -K \
+  --job-name="sd_initial_scenes" \
+  --gpus=1 \
+  --container-image=/enroot/nvcr.io_nvidia_pytorch_23.12-py3.sqsh \
+  --container-mounts=/netscratch/$USER:/netscratch/$USER,"$PROJECT_ROOT":"$PROJECT_ROOT" \
+  --container-workdir="$PROJECT_ROOT" \
+  python eval.py \
+    dataset_name=waymo \
+    model_name=ldm \
+    ldm.eval.mode=initial_scene \
+    ldm.model.num_l2l_blocks=3 \
+    ldm.eval.run_name=scenario_dreamer_ldm_large_waymo \
+    ldm.model.autoencoder_run_name=scenario_dreamer_autoencoder_waymo \
+    ldm.eval.num_samples=10 \
+    ldm.eval.visualize=True
+
+

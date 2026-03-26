@@ -1,0 +1,9 @@
+defaults:
+- autoencoder
+
+lane_conn_attr: ${ae.dataset.num_lane_connection_types}
+num_lane_types: ${ae.dataset.num_lane_types}
+
+# Separate traffic lights as their own node type (SiND only)
+use_tl_objects: ${ae.dataset.separate_traffic_lights_as_objects}
+num_tl_types: ${ae.dataset.num_tl_types}

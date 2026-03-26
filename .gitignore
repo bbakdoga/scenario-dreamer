@@ -1,0 +1,13 @@
+outputs/
+data/
+*.out
+__pycache__/
+*/__pycache__/
+movies*/
+
+metadata/simulation_environment_datasets/
+metadata/nocturne_train_filenames.pkl
+metadata/nocturne_val_filenames.pkl
+metadata/nocturne_test_filenames.pkl
+metadata/waymo_eval_set.pkl
+metadata/nuplan_eval_set.pkl

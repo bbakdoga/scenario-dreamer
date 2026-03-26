@@ -1,0 +1,12 @@
+defaults:
+- sind_base
+
+dataset_path: ${dataset_root}/scenario_dreamer_sind
+preprocess: True
+preprocess_dir: ${dataset_root}/scenario_dreamer_ae_preprocess_sind
+
+generate_only_vehicles: False
+remove_left_right_connections: False
+
+# Keep traffic-light state as an attribute on real lanes.
+separate_traffic_lights_as_objects: False
